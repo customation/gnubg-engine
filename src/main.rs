@@ -1,6 +1,6 @@
 // SPDX-License-Identifier: GPL-3.0-or-later
 // Copyright (C) 2026 Customation AS
-//! gnubg-engine-server — GNU Backgammon as a Backgammon Engine Protocol
+//! gnubg-engine — GNU Backgammon as a Backgammon Engine Protocol
 //! daemon: JSON-RPC 2.0 over stdio, evaluations via libgnubgapi.
 //!
 //! Release layout next to the executable:
@@ -45,7 +45,7 @@ const GNUBGAPI_LIB_FILENAME: &str = "libgnubgapi.dylib";
 #[cfg(all(unix, not(target_os = "macos")))]
 const GNUBGAPI_LIB_FILENAME: &str = "libgnubgapi.so";
 
-const BUILD_NAME: &str = concat!("gnubg-engine-server ", env!("CARGO_PKG_VERSION"));
+const BUILD_NAME: &str = concat!("gnubg-engine ", env!("CARGO_PKG_VERSION"));
 
 const EXIT_CONFIG_ERROR: i32 = 2;
 
@@ -59,7 +59,7 @@ struct Args {
 
 fn usage() -> String {
     format!(
-        "usage: gnubg-engine-server [{FLAG_GNUBGAPI_LIB} <path>] [{FLAG_DATA_DIR} <dir>] \
+        "usage: gnubg-engine [{FLAG_GNUBGAPI_LIB} <path>] [{FLAG_DATA_DIR} <dir>] \
          [{FLAG_WEIGHTS} <path>] [{FLAG_WEIGHTS_BINARY} <path>] [{FLAG_NO_BEAROFF}]\n\
          Defaults: engine library {GNUBGAPI_LIB_FILENAME} next to the executable (or \
          ${ENV_GNUBGAPI_LIB}), data in <exe dir>/{DEFAULT_DATA_SUBDIR} with \
@@ -158,7 +158,7 @@ fn build_engine(args: &Args) -> Result<Engine, String> {
 
     let api = Arc::new(api);
     eprintln!(
-        "gnubg-engine-server {}: gnubgapi {} from {}, data {}",
+        "gnubg-engine {}: gnubgapi {} from {}, data {}",
         env!("CARGO_PKG_VERSION"),
         api.version(),
         lib_path.display(),

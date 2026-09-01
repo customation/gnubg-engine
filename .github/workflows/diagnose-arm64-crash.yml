@@ -105,7 +105,7 @@ jobs:
           cargo build --release
           STAGE="stage/$ENGINE_ID"
           mkdir -p "$STAGE/data"
-          cp target/release/gnubg-engine-server "$STAGE/"
+          cp target/release/gnubg-engine "$STAGE/"
           cp gnubgapi/runtimes/${{ matrix.runtime }}/native/* "$STAGE/"
           cp -r gnubgapi/data/. "$STAGE/data/"
           # The freshly built library REPLACES the committed one, so the core
@@ -156,7 +156,7 @@ jobs:
           # 139 is SIGSEGV, 132 SIGILL, 135 SIGBUS.
           set +e
           timeout 180 python3 tests/e2e/run_e2e.py \
-            "$STAGE/gnubg-engine-server" \
+            "$STAGE/gnubg-engine" \
             "$STAGE/libgnubgapi.so" \
             "$STAGE/data" 2>&1 | tee e2e.log
           HARNESS_STATUS=${PIPESTATUS[0]}
@@ -173,7 +173,7 @@ jobs:
           fi
 
           echo "=== backtrace from $CORE ==="
-          sudo gdb "$STAGE/gnubg-engine-server" "$CORE" -batch \
+          sudo gdb "$STAGE/gnubg-engine" "$CORE" -batch \
             -ex "set pagination off" \
             -ex "bt" \
             -ex "info threads" \

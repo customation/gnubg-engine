@@ -1,4 +1,4 @@
-# gnubg-engine-server
+# gnubg-engine
 
 GNU Backgammon as a standalone analysis daemon: JSON-RPC 2.0 over
 stdin/stdout, speaking the Backgammon Engine Protocol. The second
@@ -34,7 +34,7 @@ The daemon loads `libgnubgapi` at runtime. Default layout next to the
 executable, every path overridable:
 
 ```
-gnubg-engine-server[.exe]
+gnubg-engine[.exe]
 libgnubgapi.so | libgnubgapi.dll | libgnubgapi.dylib
 data/gnubg.weights
 data/gnubg.wd
@@ -42,7 +42,7 @@ data/gnubg_os0.bd, data/gnubg_ts0.bd, data/met/
 ```
 
 ```
-gnubg-engine-server [--gnubgapi-lib <path>] [--data-dir <dir>]
+gnubg-engine [--gnubgapi-lib <path>] [--data-dir <dir>]
                     [--weights <path>] [--weights-binary <path>]
                     [--no-bearoff]
 ```

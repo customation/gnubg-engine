@@ -62,12 +62,12 @@ jobs:
           # is actually the engine.
           - os: windows-latest
             platform: windows-x86_64
-            exe: gnubg-engine-server.exe
+            exe: gnubg-engine.exe
             runtime: win-x64
             lib: libgnubgapi.dll
           - os: ubuntu-latest
             platform: linux-x86_64
-            exe: gnubg-engine-server
+            exe: gnubg-engine
             runtime: linux-x64
             lib: libgnubgapi.so
           # `platform` and `runtime` disagree on purpose. `platform` is OUR
@@ -78,7 +78,7 @@ jobs:
           # be "corrected" to match the other.
           - os: ubuntu-24.04-arm
             platform: linux-aarch64
-            exe: gnubg-engine-server
+            exe: gnubg-engine
             runtime: linux-arm64
             lib: libgnubgapi.so
           # macOS. Unlike every other platform, gnubgapi's macOS runtime is not
@@ -89,12 +89,12 @@ jobs:
           # eight Mach-Os, not two.
           - os: macos-latest
             platform: macos-aarch64
-            exe: gnubg-engine-server
+            exe: gnubg-engine
             runtime: osx-arm64
             lib: libgnubgapi.dylib
           - os: macos-15-intel
             platform: macos-x86_64
-            exe: gnubg-engine-server
+            exe: gnubg-engine
             runtime: osx-x64
             lib: libgnubgapi.dylib
     runs-on: ${{ matrix.os }}
