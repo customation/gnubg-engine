@@ -97,8 +97,6 @@ jobs:
           # (local-cloud-parity.md, where it was dropped from the app's own
           # matrix). A platform that cannot store a match is not one to ship
           # an engine for.
-            runtime: osx-x64
-            lib: libgnubgapi.dylib
     runs-on: ${{ matrix.os }}
     # The Apple signing credentials are secrets of this environment, not of the
     # repository. This repository is PUBLIC: a repository-level signing secret
