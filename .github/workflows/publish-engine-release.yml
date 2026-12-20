@@ -65,7 +65,13 @@ jobs:
             exe: gnubg-engine.exe
             runtime: win-x64
             lib: libgnubgapi.dll
-          - os: ubuntu-latest
+          # Ubuntu 24.04 by name, never ubuntu-latest: it is the oldest Linux
+          # the pack supports (gnubgapi's native/check-glibc-floor.sh holds the
+          # number), so the daemon is linked there and the e2e below loads
+          # libgnubgapi.so on the system most likely to refuse it. v0.3.0 was
+          # verified on a newer ubuntu-latest and shipped a library that Ubuntu
+          # 24.04 cannot load.
+          - os: ubuntu-24.04
             platform: linux-x86_64
             exe: gnubg-engine
             runtime: linux-x64
